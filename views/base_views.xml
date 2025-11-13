@@ -1,0 +1,30 @@
+<odoo>
+    <data>
+        <record id="view_base_document_layout_form_seal" model="ir.ui.view">
+            <field name="name">base.document.layout.form.seal</field>
+            <field name="model">base.document.layout</field>
+            <field name="inherit_id" ref="account.view_base_document_layout"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='qr_code']" position="after">
+                    <group>
+                        <field name="x_seal_image"
+                               string="Sello de la empresa"
+                               widget="image"
+                               options="{'show_clear': False, 'no_open': True}"
+                               readonly="1"/>
+                        <group>
+                            <field name="x_seal_move"
+                                   string="Mover sello (px)"
+                                   placeholder="Ejemplo: 400"
+                                   invisible="not x_seal_image"/>
+                            <field name="x_seal_scale"
+                                   string="Tamaño sello (%)"
+                                   placeholder="Ejemplo: 120"
+                                   invisible="not x_seal_image"/>
+                            </group>
+                        </group>
+                    </xpath>
+                </field>
+            </record>
+        </data>
+    </odoo>

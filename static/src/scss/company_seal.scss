@@ -1,0 +1,10 @@
+.company_seal_bottom_left {
+    position: relative;
+}
+
+.company_seal_image {
+    position: absolute;
+    bottom: 10mm;
+    left: 10mm;
+    z-index: 1000;
+}

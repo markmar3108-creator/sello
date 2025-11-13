@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Template to display company seal -->
+    <template id="display_company_seal">
+        <t t-if="company.x_seal_image">
+            <div t-attf-style="margin-top: #{company.x_seal_move or 400}px; margin-left: 10px;">
+                <img t-attf-src="data:image/*;base64,{{ company.x_seal_image }}"
+                     alt="Company Seal"
+                     t-attf-style="width: #{company.x_seal_scale or 100}%; height: auto;" />
+                </div>
+            </t>
+        </template>
+
+        <!-- Inherit external_layout_standard (Light) -->
+        <template id="external_layout_standard_seal" inherit_id="web.external_layout_standard">
+            <xpath expr="//div[contains(@t-attf-class, 'header')]" position="inside">
+                <t t-call="company_seal.display_company_seal" />
+            </xpath>
+        </template>
+
+        <!-- Inherit external_layout_boxed (Boxed) -->
+        <template id="external_layout_boxed_seal" inherit_id="web.external_layout_boxed">
+            <xpath expr="//div[contains(@t-attf-class, 'header')]" position="inside">
+                <t t-call="company_seal.display_company_seal" />
+            </xpath>
+        </template>
+
+        <!-- Inherit external_layout_bold (Bold) -->
+        <template id="external_layout_bold_seal" inherit_id="web.external_layout_bold">
+            <xpath expr="//div[contains(@t-attf-class, 'header')]" position="inside">
+                <t t-call="company_seal.display_company_seal" />
+            </xpath>
+        </template>
+
+        <!-- Inherit external_layout_striped (Striped) -->
+        <template id="external_layout_striped_seal" inherit_id="web.external_layout_striped">
+            <xpath expr="//div[contains(@t-attf-class, 'header')]" position="inside">
+                <t t-call="company_seal.display_company_seal" />
+            </xpath>
+        </template>
+
+        <!-- Inherit external_layout_bubble (Bubble) -->
+        <template id="external_layout_bubble_seal" inherit_id="web.external_layout_bubble">
+            <xpath expr="//div[contains(@t-attf-class, 'header')]" position="inside">
+                <t t-call="company_seal.display_company_seal" />
+            </xpath>
+        </template>
+
+        <!-- Inherit external_layout_wave (Wave) -->
+        <template id="external_layout_wave_seal" inherit_id="web.external_layout_wave">
+            <xpath expr="//div[contains(@t-attf-class, 'header')]" position="inside">
+                <t t-call="company_seal.display_company_seal" />
+            </xpath>
+        </template>
+
+        <!-- Inherit external_layout_folder (Folder) -->
+        <template id="external_layout_folder_seal" inherit_id="web.external_layout_folder">
+            <xpath expr="//div[contains(@t-attf-class, 'header')]" position="inside">
+                <t t-call="company_seal.display_company_seal" />
+            </xpath>
+        </template>
+
+    </odoo>
